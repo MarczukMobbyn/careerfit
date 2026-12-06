@@ -1,20 +1,23 @@
 package com.MarczukMobbyn.careerfit.analysis;
 
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/analysis")
 public class AnalysisController {
 
+    private final AnalysisService analysisService;
+
+    public AnalysisController(AnalysisService analysisService) {
+        this.analysisService = analysisService;
+    }
+
     @PostMapping
-    public AnalysisPreviewResponse create(@Valid @RequestBody CreateAnalysisRequest request) {
-        int cvLength = request.cvText().length();
-        int jobOfferLength = request.jobOfferText().length();
-        return new AnalysisPreviewResponse(cvLength, jobOfferLength);
+    @ResponseStatus(HttpStatus.CREATED)
+    public AnalysisResponse create(@Valid @RequestBody CreateAnalysisRequest request) {
+        return analysisService.create(request);
     }
 }
 

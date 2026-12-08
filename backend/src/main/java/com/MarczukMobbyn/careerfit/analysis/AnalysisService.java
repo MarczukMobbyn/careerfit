@@ -19,9 +19,9 @@ public class AnalysisService {
     }
 
     @Transactional
-    public AnalysisResponse create(CreateAnalysisRequest request) {
+    public AnalysisResponse create(CreateAnalysisRequest request, AnalysisReportResponse report) {
         Analysis analysis = new Analysis(
-                request.cvText(), request.jobOfferText()
+                request.cvText(), request.jobOfferText(), report
         );
 
         Analysis savedAnalysis = analysisRepository.save(analysis);
@@ -32,7 +32,7 @@ public class AnalysisService {
     public AnalysisDetailsResponse findById(UUID id) {
         Analysis analysis = analysisRepository.findById(id)
                 .orElseThrow(() -> new AnalysisNotFoundException(id));
-        return new AnalysisDetailsResponse(analysis.getId(), analysis.getCvText(), analysis.getJobDescription(), analysis.getCreatedAt());
+        return new AnalysisDetailsResponse(analysis.getId(), analysis.getCvText(), analysis.getJobDescription(), analysis.getCreatedAt(), analysis.getReport());
     }
 
     @Transactional(readOnly = true)

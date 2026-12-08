@@ -1,6 +1,9 @@
 package com.MarczukMobbyn.careerfit.analysis;
 
+import com.MarczukMobbyn.careerfit.ai.AnalysisReportResponse;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -22,6 +25,10 @@ public class Analysis {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "report", columnDefinition = "jsonb")
+    private AnalysisReportResponse report;
+
     protected Analysis() {
 
     }
@@ -30,6 +37,11 @@ public class Analysis {
         this.cvText = cvText;
         this.jobDescription = jobDescription;
         this.createdAt = Instant.now();
+    }
+
+    public Analysis(String cvText, String jobDescription, AnalysisReportResponse report) {
+        this(cvText, jobDescription);
+        this.report = report;
     }
 
     public UUID getId() {
@@ -46,5 +58,9 @@ public class Analysis {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public AnalysisReportResponse getReport() {
+        return report;
     }
 }

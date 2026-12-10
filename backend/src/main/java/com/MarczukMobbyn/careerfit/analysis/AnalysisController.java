@@ -16,15 +16,17 @@ import java.util.UUID;
 public class AnalysisController {
 
     private final AnalysisService analysisService;
+    private final AnalysisWorkFlowService analysisWorkFlowService;
 
-    public AnalysisController(AnalysisService analysisService) {
+    public AnalysisController(AnalysisService analysisService, AnalysisWorkFlowService analysisWorkFlowService) {
         this.analysisService = analysisService;
+        this.analysisWorkFlowService = analysisWorkFlowService;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AnalysisResponse create(@Valid @RequestBody CreateAnalysisRequest request) {
-        return analysisService.create(request);
+        return analysisWorkFlowService.create(request);
     }
 
     @GetMapping("/{id}")

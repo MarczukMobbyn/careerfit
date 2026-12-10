@@ -1,6 +1,7 @@
 package com.MarczukMobbyn.careerfit.analysis;
 
 
+import com.MarczukMobbyn.careerfit.ai.AnalysisReportResponse;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 

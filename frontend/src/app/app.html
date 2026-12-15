@@ -2,104 +2,197 @@
   <h1>CareerFit</h1>
   <p>Sprawdź dopasowanie swojego CV do oferty pracy.</p>
 
-  <form>
-    <div>
-      <label for="cvText">Twoje CV</label>
-      <textarea
-        id="cvText"
-        name="cvText"
-        [(ngModel)]="cvText"
-        rows="10"
-        maxlength="30000"
-        placeholder="Wklej treść CV"
-      ></textarea>
-    </div>
-
-    <div>
-      <label for="jobOfferText">Oferta pracy</label>
-      <textarea
-        id="jobOfferText"
-        name="jobOfferText"
-        [(ngModel)]="jobOfferText"
-        rows="10"
-        maxlength="30000"
-        placeholder="Wklej treść oferty"
-      ></textarea>
-    </div>
+  <nav class="tabs">
+    <button
+      type="button"
+      (click)="activeTab.set('analysis'); errorMessage.set('')"
+      [class.active]="activeTab() === 'analysis'"
+      [disabled]="isLoading()">
+      Nowa analiza
+    </button>
 
     <button
       type="button"
-      (click)="analyze()"
-      [disabled]="isLoading()"
-    >
-      {{ isLoading() ? 'Analizowanie…' : 'Analizuj dopasowanie' }}
+      (click)="loadHistory()"
+      [class.active]="activeTab() === 'history'"
+      [disabled]="isLoading()">
+      Historia analiz
     </button>
+  </nav>
 
-    @if (isLoading()) {
-      <p role="status">Trwa analiza dokumentów. Poczekaj na wynik.</p>
-    }
+  @if (activeTab() === 'analysis') {
+    <form>
+      <div>
+        <label for="cvText">Twoje CV</label>
+        <textarea
+          id="cvText"
+          name="cvText"
+          [(ngModel)]="cvText"
+          rows="10"
+          maxlength="30000"
+          placeholder="Wklej treść CV"
+        ></textarea>
+      </div>
 
-    @if (errorMessage()) {
-      <p role="alert">{{ errorMessage() }}</p>
-    }
-  </form>
+      <div>
+        <label for="jobOfferText">Oferta pracy</label>
+        <textarea
+          id="jobOfferText"
+          name="jobOfferText"
+          [(ngModel)]="jobOfferText"
+          rows="10"
+          maxlength="30000"
+          placeholder="Wklej treść oferty"
+        ></textarea>
+      </div>
 
-  @if (analysis?.report; as report) {
-    <section>
-      <h2>Wynik analizy</h2>
+      <button
+        type="button"
+        (click)="analyze()"
+        [disabled]="isLoading()"
+      >
+        {{ isLoading() ? 'Analizowanie…' : 'Analizuj dopasowanie' }}
+      </button>
 
-      @if (report.coverageScore !== null) {
-        <p>Pokrycie wymagań: {{ report.coverageScore }}%</p>
-      } @else {
-        <p>Brak wymagań pozwalających obliczyć wynik.</p>
+      @if (isLoading()) {
+        <p role="status">Trwa analiza dokumentów. Poczekaj na wynik.</p>
       }
 
-      <h3>Dopasowanie wymagań</h3>
-
-      @for (item of report.requirements; track $index) {
-        <article>
-          <h4>{{ item.requirement }}</h4>
-
-          <p>
-            {{ item.required ? 'Wymagane' : 'Mile widziane' }}
-          </p>
-
-          <p>
-            Status:
-            @switch (item.status) {
-              @case ('MATCHED') {
-                <strong>Potwierdzone w CV</strong>
-              }
-              @case ('UNCERTAIN') {
-                <strong>Do weryfikacji</strong>
-              }
-              @case ('NOT_FOUND') {
-                <strong>Brak potwierdzenia w CV</strong>
-              }
-            }
-          </p>
-
-          <p><strong>Fragment oferty:</strong></p>
-          <blockquote>{{ item.offerEvidence }}</blockquote>
-
-          @if (item.cvEvidence) {
-            <p><strong>Fragment CV:</strong></p>
-            <blockquote>{{ item.cvEvidence }}</blockquote>
-          }
-
-          <p>{{ item.explanation }}</p>
-        </article>
-      } @empty {
-        <p>Nie znaleziono wymagań w ofercie.</p>
+      @if (errorMessage()) {
+        <p role="alert">{{ errorMessage() }}</p>
       }
+    </form>
 
-      <h3>Sugestie poprawy CV</h3>
+    @if (analysis?.report; as report) {
+      <section>
+        <h2>Wynik analizy</h2>
 
-      <ul>
-        @for (suggestion of report.suggestions; track $index) {
-          <li>{{ suggestion }}</li>
+        @if (report.coverageScore !== null) {
+          <p>Pokrycie wymagań: {{ report.coverageScore }}%</p>
+        } @else {
+          <p>Brak wymagań pozwalających obliczyć wynik.</p>
         }
-      </ul>
+
+        <h3>Dopasowanie wymagań</h3>
+
+        @for (item of report.requirements; track $index) {
+          <article>
+            <h4>{{ item.requirement }}</h4>
+
+            <p>
+              {{ item.required ? 'Wymagane' : 'Mile widziane' }}
+            </p>
+
+            <p>
+              Status:
+              @switch (item.status) {
+                @case ('MATCHED') {
+                  <strong>Potwierdzone w CV</strong>
+                }
+                @case ('UNCERTAIN') {
+                  <strong>Do weryfikacji</strong>
+                }
+                @case ('NOT_FOUND') {
+                  <strong>Brak potwierdzenia w CV</strong>
+                }
+              }
+            </p>
+
+            <p><strong>Fragment oferty:</strong></p>
+            <blockquote>{{ item.offerEvidence }}</blockquote>
+
+            @if (item.cvEvidence) {
+              <p><strong>Fragment CV:</strong></p>
+              <blockquote>{{ item.cvEvidence }}</blockquote>
+            }
+
+            <p>{{ item.explanation }}</p>
+          </article>
+        } @empty {
+          <p>Nie znaleziono wymagań w ofercie.</p>
+        }
+
+        <h3>Sugestie poprawy CV</h3>
+
+        <ul>
+          @for (suggestion of report.suggestions; track $index) {
+            <li>{{ suggestion }}</li>
+          }
+        </ul>
+      </section>
+  }
+  } @else {
+    <section>
+      <h2>Historia analiz</h2>
+
+      @if (isLoading()) {
+        <p role="status">Ładowanie...</p>
+      }
+
+      @if (errorMessage()) {
+        <p role="alert">{{ errorMessage() }}</p>
+      }
+
+      @if (history(); as data) {
+
+        <p>Wszystkich analiz: {{ data.totalElements }}</p>
+
+        @for (item of data.content; track item.id) {
+          <article class="history-item">
+
+            <div>
+              <strong>
+                {{ item.createdAt | date:'dd.MM.yyyy HH:mm' }}
+              </strong>
+              <p>ID: {{ item.id }}</p>
+            </div>
+
+            <div class="history-actions">
+              <button
+                type="button"
+                (click)="openAnalysis(item.id)"
+                [disabled]="isLoading()">
+                Otwórz
+              </button>
+
+              <button
+                type="button"
+                class="delete-button"
+                (click)="deleteAnalysis(item.id)"
+                [disabled]="isLoading()">
+                Usuń
+              </button>
+            </div>
+
+          </article>
+        } @empty {
+          <p>Nie masz jeszcze zapisanych analiz.</p>
+        }
+
+        @if (data.totalPages > 1) {
+          <div class="pagination">
+
+            <button
+              type="button"
+              (click)="loadHistory(data.page - 1)"
+              [disabled]="data.page === 0 || isLoading()">
+              Poprzednia
+            </button>
+
+            <span>
+            Strona {{ data.page + 1 }} z {{ data.totalPages }}
+          </span>
+
+            <button
+              type="button"
+              (click)="loadHistory(data.page + 1)"
+              [disabled]="data.page >= data.totalPages - 1 || isLoading()">
+              Następna
+            </button>
+
+          </div>
+        }
+      }
     </section>
   }
 </main>

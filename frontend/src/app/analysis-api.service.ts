@@ -9,7 +9,7 @@ export interface CreateAnalysisRequest {
 
 export interface AnalysisResponse {
   id: string;
-  cvText: string;
+  createdAt: string;
 }
 
 export interface RequirementMatch{
@@ -22,7 +22,7 @@ export interface RequirementMatch{
 }
 
 export interface AnalysisReportResponse {
-  coverageScore: number;
+  coverageScore: number | null;
   requirements: RequirementMatch[];
   suggestions: string[];
 }
@@ -32,7 +32,15 @@ export interface AnalysisDetailsResponse {
   cvText: string;
   jobDescription: string;
   createdAt: string;
-  report: AnalysisReportResponse;
+  report: AnalysisReportResponse | null;
+}
+
+export interface AnalysisPageResponse {
+  content: AnalysisResponse[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
 }
 
 @Injectable({
@@ -47,5 +55,13 @@ export class AnalysisApiService {
 
   findById(id: string): Observable<AnalysisDetailsResponse> {
     return this.http.get<AnalysisDetailsResponse>(`/api/analysis/${id}`);
+  }
+
+  findAll(page: number = 0, size: number = 10): Observable<AnalysisPageResponse> {
+    return this.http.get<AnalysisPageResponse>(`/api/analysis?page=${page}&size=${size}`);
+  }
+
+  deleteById(id: string): Observable<void> {
+    return this.http.delete<void>(`/api/analysis/${id}`);
   }
 }

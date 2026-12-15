@@ -44,4 +44,12 @@ public class AnalysisService {
                         analysis.getCreatedAt()
                 ));
     }
+
+    @Transactional
+    public void deleteById(UUID id) {
+        if (!analysisRepository.existsById(id)) {
+            throw new AnalysisNotFoundException(id);
+        }
+        analysisRepository.deleteById(id);
+    }
 }

@@ -57,7 +57,7 @@ export class App {
         next: (details) => {
           //zachowaj odpowiedź GET w komponencie
           this.analysis = details;
-          console.log('Pobrana analiza:', details);
+
         },
         error: (error) => {
           this.errorMessage.set(

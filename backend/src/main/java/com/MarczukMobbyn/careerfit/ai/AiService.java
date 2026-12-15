@@ -16,10 +16,6 @@ public class AiService {
         this.matchScoreCalculator = matchScoreCalculator;
     }
 
-    public String testConnection() {
-        return chatClient.prompt().user("Odpowiedz po polsku jednym zdaniem: czym jest Java?").call().content();
-    }
-
     public AnalysisReportResponse analyze(String cvText, String jobOfferText) {
         AiAnalysisResult result = chatClient.prompt()
                 .system("""

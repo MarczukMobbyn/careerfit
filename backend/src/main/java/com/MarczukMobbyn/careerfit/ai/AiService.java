@@ -67,7 +67,7 @@ public class AiService {
 
         resultValidator.validate(result, cvText, jobOfferText);
 
-        Integer coverageScore = matchScoreCalculator.calculate(result);
+        Integer coverageScore = matchScoreCalculator.calculate(result).orElse(null);
 
         return new AnalysisReportResponse(coverageScore, result.requirements(), result.suggestions());
     }

@@ -47,5 +47,11 @@ public class AnalysisController {
 
         return new AnalysisPageResponse(result.getContent(), result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteById(@PathVariable UUID id) {
+        analysisService.deleteById(id);
+    }
 }
 

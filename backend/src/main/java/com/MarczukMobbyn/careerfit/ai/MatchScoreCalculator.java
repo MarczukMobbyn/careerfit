@@ -2,10 +2,12 @@ package com.MarczukMobbyn.careerfit.ai;
 
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
+
 @Component
 public class MatchScoreCalculator {
 
-    public Integer calculate(AiAnalysisResult result) {
+    public Optional<Integer> calculate(AiAnalysisResult result) {
         int earnedPoints = 0;
         int possiblePoints = 0;
 
@@ -20,11 +22,11 @@ public class MatchScoreCalculator {
         }
 
         if (possiblePoints == 0) {
-            return null;
+            return Optional.empty();
         }
 
-        return (int) Math.round(
+        return Optional.of((int) Math.round(
                 100.0 * earnedPoints / possiblePoints
-        );
+        ));
     }
 }
